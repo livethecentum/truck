@@ -62,7 +62,7 @@ var FOOD_SKY = [
 
 /* (v4.0~) 연말 장식 — 앱 Common.html 의 XMAS_ICONS·XMAS_SKY·SNOW 와 같은 값. 12월 한 달, 이 기기 날짜 기준
    (앱 안은 서버 설정 SEASON 을 따르고, 안내 페이지는 서버에 묻지 않으므로 날짜만 봄) */
-var FTM_SEASON = new Date().getMonth() === 11 && !(document.body && document.body.getAttribute('data-mode') === 'admin') ? 'xmas' : '';   // 관리 페이지는 장식 없음
+var FTM_SEASON = new Date().getMonth() === 11 ? 'xmas' : '';
 if (FTM_SEASON) document.documentElement.setAttribute('data-season', FTM_SEASON);
 var XMAS_ICONS = {
   tree: "<path d='M12 3l4 5h-2.2l3.7 4.5h-2.3L19 17H5l3.8-4.5H6.5L10.2 8H8z'/><path d='M12 17v4M9.5 21h5'/>",
