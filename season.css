@@ -1,0 +1,37 @@
+/* season.css — (v4.0~) 연말 장식 (안내 페이지 공통). frame.js 가 12월에만 <html data-season="xmas"> 를 붙임.
+   앱(Styles.html)의 연말 장식과 같은 색·전구·눈. 앱 쪽을 바꾸면 여기도. */
+[data-season="xmas"] { --x-red: #B3202A; --x-green: #1B6A45; --x-gold: #B98A12; --x-flake: #FFFFFF; --x-flake-ring: rgba(50, 72, 104, .55); }
+@media (prefers-color-scheme: dark) {
+  [data-season="xmas"] { --bg: #0E1915; --surface: #16251F; --line: #26392F; --line-strong: #3A5245; --deco: #22352C; --muted: #A9B8AF;
+    --x-red: #FF8F87; --x-green: #74D6A2; --x-gold: #FFD466; --x-flake: #E9EEF5; --x-flake-ring: transparent; }
+}
+[data-season="xmas"] .food-sky .c-r { color: var(--x-red); opacity: .34; }
+[data-season="xmas"] .food-sky .c-g { color: var(--x-green); opacity: .34; }
+[data-season="xmas"] .food-sky .c-y { color: var(--x-gold); opacity: .42; }
+/* 스플래시: 밤하늘 */
+/* 스플래시: 라이브더센텀 출입카드와 같은 진녹색 바탕 + 금색 로고 + 가는 금색 테두리 */
+[data-season="xmas"] .wait {
+  --bg: #1D2E2A; --surface: #263B35; --ink: #F4F6F2; --muted: #B9C7BF; --line-strong: #46605A; --deco: #2F4640; --brand: #C9A24B;
+  --x-red: #FF8F87; --x-green: #74D6A2; --x-gold: #FFD466; --x-flake: #E9EEF5; --x-flake-ring: transparent;
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) { [data-season="xmas"] .wait { --bg: #0A1410; --surface: #16251F; --line-strong: #3A5245; --deco: #1E3028; --brand: #D2AE6E; } }
+[data-season="xmas"] .wait::after { content: ''; position: absolute; inset: 2.5rem .75rem .75rem; border: 1px solid rgba(201, 162, 75, .5); border-radius: 1.125rem; pointer-events: none; }
+[data-season="xmas"] .wait .lights { position: absolute; }
+.lights { position: fixed; z-index: 3; top: 0; left: 0; right: 0; height: 1.875rem; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 30'%3E%3Cpath d='M0 3Q24 15 48 3T96 3' fill='none' stroke='%235B6B78' stroke-width='1.2'/%3E%3Crect x='10.5' y='7' width='3' height='2.6' rx='.8' fill='%235B6B78'/%3E%3Cellipse cx='12' cy='13.4' rx='3' ry='4.1' fill='%23F0484F' fill-opacity='.5'/%3E%3Crect x='34.5' y='7' width='3' height='2.6' rx='.8' fill='%235B6B78'/%3E%3Cellipse cx='36' cy='13.4' rx='3' ry='4.1' fill='%23F6C445' fill-opacity='.5'/%3E%3Crect x='58.5' y='7' width='3' height='2.6' rx='.8' fill='%235B6B78'/%3E%3Cellipse cx='60' cy='13.4' rx='3' ry='4.1' fill='%2334B274' fill-opacity='.5'/%3E%3Crect x='82.5' y='7' width='3' height='2.6' rx='.8' fill='%235B6B78'/%3E%3Cellipse cx='84' cy='13.4' rx='3' ry='4.1' fill='%23FFE9B8' fill-opacity='.5'/%3E%3C/svg%3E") center top / 6rem 1.875rem repeat-x; }
+.lights::before, .lights::after { content: ''; position: absolute; inset: 0; animation: lights-blink 2.4s ease-in-out infinite; }
+.lights::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 30'%3E%3Ccircle cx='12' cy='13.4' r='8' fill='%23F0484F' fill-opacity='.22'/%3E%3Cellipse cx='12' cy='13.4' rx='3' ry='4.1' fill='%23F0484F'/%3E%3Cellipse cx='11' cy='12' rx='.9' ry='1.4' fill='%23fff' fill-opacity='.7'/%3E%3Ccircle cx='60' cy='13.4' r='8' fill='%2334B274' fill-opacity='.22'/%3E%3Cellipse cx='60' cy='13.4' rx='3' ry='4.1' fill='%2334B274'/%3E%3Cellipse cx='59' cy='12' rx='.9' ry='1.4' fill='%23fff' fill-opacity='.7'/%3E%3C/svg%3E") center top / 6rem 1.875rem repeat-x; }
+.lights::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 30'%3E%3Ccircle cx='36' cy='13.4' r='8' fill='%23F6C445' fill-opacity='.22'/%3E%3Cellipse cx='36' cy='13.4' rx='3' ry='4.1' fill='%23F6C445'/%3E%3Cellipse cx='35' cy='12' rx='.9' ry='1.4' fill='%23fff' fill-opacity='.7'/%3E%3Ccircle cx='84' cy='13.4' r='8' fill='%23FFE9B8' fill-opacity='.22'/%3E%3Cellipse cx='84' cy='13.4' rx='3' ry='4.1' fill='%23FFE9B8'/%3E%3Cellipse cx='83' cy='12' rx='.9' ry='1.4' fill='%23fff' fill-opacity='.7'/%3E%3C/svg%3E") center top / 6rem 1.875rem repeat-x; animation-delay: -1.2s; }
+@keyframes lights-blink { 0%, 100% { opacity: 1; } 50% { opacity: .12; } }
+.snow { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.wait .snow { position: absolute; z-index: 0; }
+.snow i { position: absolute; top: -1rem; display: block; border-radius: 50%; background: var(--x-flake); opacity: .85;
+  box-shadow: 0 0 .1875rem var(--x-flake-ring); animation: snow-fall 14s linear infinite; will-change: transform; }
+@keyframes snow-fall {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(var(--sway), 52vh); }
+  100% { transform: translate(0, 104vh); }
+}
+@media (max-width: 47.99rem) { .snow i:nth-child(n+9) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } .lights::before, .lights::after { animation: none; } .lights::after { opacity: .12; } }

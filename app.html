@@ -13,10 +13,12 @@
 <meta name="apple-mobile-web-app-title" content="푸드트럭 맵">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap&text=%EC%98%A4%EB%8A%98%EC%9D%98%20%ED%91%B8%EB%93%9C%ED%8A%B8%EB%9F%ADABCDE">
-<link rel="stylesheet" href="frame.css?v=4">
+<link rel="stylesheet" href="frame.css?v=5">
+<link rel="stylesheet" href="season.css?v=2">
 </head>
 <body data-mode="app">
   <div class="wait" id="wait" role="status">
+    <div class="wx-splash" id="wx" role="status" hidden></div>
     <div class="stage">
       <div>
         <span class="logo" aria-hidden="true"></span>
@@ -25,7 +27,7 @@
       </div>
       <div class="lot" aria-hidden="true">
         <div class="bays"><span class="sign"><b>A</b><small>자리</small></span><span class="sign"><b>B</b><small>자리</small></span><span class="sign"><b>C</b><small>자리</small></span><span class="sign"><b>D</b><small>자리</small></span><span class="sign"><b>E</b><small>자리</small></span></div>
-        <div class="road"><span class="truck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><path d="M5.5 10h6"/></svg></span></div>
+        <div class="road"><span class="truck"></span></div>
       </div>
       <p class="status" id="msg">오늘 온 트럭을 확인하고 있어요.</p>
       <div class="slow">
@@ -35,6 +37,6 @@
     </div>
   </div>
   <iframe id="app" title="오늘의 푸드트럭" allow="clipboard-write"></iframe>
-<script src="frame.js?v=5"></script>
+<script src="frame.js?v=7"></script>
 </body>
 </html>

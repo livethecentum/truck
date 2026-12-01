@@ -42,13 +42,16 @@ h1 { font-family: 'Black Han Sans', Pretendard, sans-serif; font-weight: 400; fo
 .sign { height: 3.25rem; border-radius: 8px; display: grid; place-items: center; align-content: center; background: var(--surface); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .sign b { font-family: 'Black Han Sans', Pretendard, sans-serif; font-weight: 400; font-size: 1.5rem; line-height: 1; }
 .sign small { font-size: .6875rem; font-weight: 800; line-height: 1.1; opacity: .8; }
-.road { position: relative; height: 2.75rem; margin-top: .5rem; border-bottom: 2px dashed var(--line-strong); overflow: hidden; }
-.truck { position: absolute; bottom: .125rem; left: 0; width: 2.5rem; height: 2.5rem; color: var(--ink); animation: drive 3.2s linear infinite; }
+.road { position: relative; height: 3.5rem; margin-top: .5rem; border-bottom: 2px dashed var(--line-strong); overflow: hidden; }
+/* (v4.0~) 트럭 그림은 frame.js 가 넣음 (40×26). 폭이 늘어난 만큼 달리는 거리도 맞춤 */
+.truck { position: absolute; bottom: .125rem; left: 0; width: 5rem; height: 3.25rem; animation: drive 3.2s linear infinite; }
+.tk-x { display: none; }
+[data-season="xmas"] .tk-x { display: inline; }
 .truck svg { display: block; width: 100%; height: 100%; }
 /* 트럭 앞(오른쪽)이 각 자리 가운데를 지날 때 그 표지가 켜지도록 lit0~4 와 같은 시간표 */
 @keyframes drive {
-  0%   { transform: translateX(-2.5rem); }
-  75%  { transform: translateX(calc(min(20rem, 100vw - 3rem) - 1.25rem)); }
+  0%   { transform: translateX(-5rem); }
+  75%  { transform: translateX(calc(min(20rem, 100vw - 3rem) - 3.75rem)); }
   100% { transform: translateX(calc(min(20rem, 100vw - 3rem) + 1rem)); }
 }
 @keyframes lit0 { 0%, 7.49% { background: var(--surface); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-strong); } 7.5%, 88% { background: var(--sign); color: var(--sign-ink); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .14); } 100% { background: var(--surface); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-strong); } }
@@ -69,6 +72,14 @@ h1 { font-family: 'Black Han Sans', Pretendard, sans-serif; font-weight: 400; fo
 /* 동작 줄이기: 트럭은 멈춰 있고 표지는 모두 켜진 채 */
 @media (prefers-reduced-motion: reduce) {
   .wait { transition: none; }
-  .truck { animation: none; transform: translateX(calc(min(20rem, 100vw - 3rem) / 2 - 1.25rem)); }
+  .truck { animation: none; transform: translateX(calc(min(20rem, 100vw - 3rem) / 2 - 2.5rem)); }
   .bays .sign { animation: none !important; background: var(--sign); color: var(--sign-ink); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .14); }
 }
+
+/* (v4.0~) 스플래시 위쪽 날씨 (주민 화면, 지난번에 본 값이 1시간 안일 때만) */
+.wx-splash { position: absolute; z-index: 1; top: calc(2.75rem + env(safe-area-inset-top)); left: 0; right: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25rem .5rem; padding: 0 1.5rem; color: var(--ink); }
+.wx-splash .wx-i { width: 1.75rem; height: 1.75rem; color: var(--brand); }
+.wx-splash svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wx-splash b { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.wx-splash .wx-l { font-weight: 700; }
+.wx-splash .wx-s { flex-basis: 100%; text-align: center; font-size: .8125rem; color: var(--muted); }
