@@ -1,22 +1,25 @@
-/* season.css — (v4.0~) 연말 장식 (안내 페이지 공통). frame.js 가 12월에만 <html data-season="xmas"> 를 붙임.
-   앱(Styles.html)의 연말 장식과 같은 색·전구·눈. 앱 쪽을 바꾸면 여기도. */
-[data-season="xmas"] { --x-red: #B3202A; --x-green: #1B6A45; --x-gold: #B98A12; --x-flake: #FFFFFF; --x-flake-ring: rgba(50, 72, 104, .55); }
+/* season.css — (v4.1~) 계절 테마 (안내 페이지 공통). frame.js 가 달력(FTM_CALENDAR)에 따라 <html data-season="xmas|newyear"> 를 붙임.
+   앱(Styles.html)의 계절 테마와 같은 색·장식. 앱 쪽을 바꾸면 여기도.
+   다크 모드는 어느 계절이든 같은 녹색 계열 — 색감은 라이트 모드에서만 바뀜. */
+[data-season] { --x-red: #B3202A; --x-green: #1B6A45; --x-gold: #B98A12; --x-flake: #FFFFFF; --x-flake-ring: rgba(50, 72, 104, .55); }
 @media (prefers-color-scheme: dark) {
-  [data-season="xmas"] { --bg: #0E1915; --surface: #16251F; --line: #26392F; --line-strong: #3A5245; --deco: #22352C; --muted: #A9B8AF;
-    --x-red: #FF8F87; --x-green: #74D6A2; --x-gold: #FFD466; --x-flake: #E9EEF5; --x-flake-ring: transparent; }
+  [data-season] { --x-red: #FF8F87; --x-green: #74D6A2; --x-gold: #FFD466; --x-flake: #E9EEF5; --x-flake-ring: transparent; }
 }
-[data-season="xmas"] .food-sky .c-r { color: var(--x-red); opacity: .34; }
-[data-season="xmas"] .food-sky .c-g { color: var(--x-green); opacity: .34; }
-[data-season="xmas"] .food-sky .c-y { color: var(--x-gold); opacity: .42; }
-/* 스플래시: 밤하늘 */
-/* 스플래시: 라이브더센텀 출입카드와 같은 진녹색 바탕 + 금색 로고 + 가는 금색 테두리 */
-[data-season="xmas"] .wait {
+[data-season] .food-sky .c-r { color: var(--x-red); opacity: .34; }
+[data-season] .food-sky .c-g { color: var(--x-green); opacity: .34; }
+[data-season] .food-sky .c-y { color: var(--x-gold); opacity: .42; }
+
+/* 스플래시 공통: 어두운 바탕 위 밝은 글자 + 가는 금색 테두리 (라이브더센텀 출입카드 느낌) */
+[data-season] .wait {
   --bg: #1D2E2A; --surface: #263B35; --ink: #F4F6F2; --muted: #B9C7BF; --line-strong: #46605A; --deco: #2F4640; --brand: #C9A24B;
   --x-red: #FF8F87; --x-green: #74D6A2; --x-gold: #FFD466; --x-flake: #E9EEF5; --x-flake-ring: transparent;
   color: var(--ink);
 }
-@media (prefers-color-scheme: dark) { [data-season="xmas"] .wait { --bg: #0A1410; --surface: #16251F; --line-strong: #3A5245; --deco: #1E3028; --brand: #D2AE6E; } }
-[data-season="xmas"] .wait::after { content: ''; position: absolute; inset: 2.5rem .75rem .75rem; border: 1px solid rgba(201, 162, 75, .5); border-radius: 1.125rem; pointer-events: none; }
+[data-season] .wait::after { content: ''; position: absolute; inset: .75rem; border: 1px solid rgba(201, 162, 75, .5); border-radius: 1.125rem; pointer-events: none; }
+[data-season="xmas"] .wait::after { top: 2.5rem; }
+@media (prefers-color-scheme: dark) { [data-season] .wait { --bg: #0A1410; --surface: #16251F; --line-strong: #3A5245; --deco: #1E3028; --brand: #D2AE6E; } }
+
+/* ---------- 크리스마스·연말: 전구 줄, 내리는 눈 ---------- */
 [data-season="xmas"] .wait .lights { position: absolute; }
 .lights { position: fixed; z-index: 3; top: 0; left: 0; right: 0; height: 1.875rem; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 30'%3E%3Cpath d='M0 3Q24 15 48 3T96 3' fill='none' stroke='%235B6B78' stroke-width='1.2'/%3E%3Crect x='10.5' y='7' width='3' height='2.6' rx='.8' fill='%235B6B78'/%3E%3Cellipse cx='12' cy='13.4' rx='3' ry='4.1' fill='%23F0484F' fill-opacity='.5'/%3E%3Crect x='34.5' y='7' width='3' height='2.6' rx='.8' fill='%235B6B78'/%3E%3Cellipse cx='36' cy='13.4' rx='3' ry='4.1' fill='%23F6C445' fill-opacity='.5'/%3E%3Crect x='58.5' y='7' width='3' height='2.6' rx='.8' fill='%235B6B78'/%3E%3Cellipse cx='60' cy='13.4' rx='3' ry='4.1' fill='%2334B274' fill-opacity='.5'/%3E%3Crect x='82.5' y='7' width='3' height='2.6' rx='.8' fill='%235B6B78'/%3E%3Cellipse cx='84' cy='13.4' rx='3' ry='4.1' fill='%23FFE9B8' fill-opacity='.5'/%3E%3C/svg%3E") center top / 6rem 1.875rem repeat-x; }
@@ -34,4 +37,22 @@
   100% { transform: translate(0, 104vh); }
 }
 @media (max-width: 47.99rem) { .snow i:nth-child(n+9) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .snow { display: none; } .lights::before, .lights::after { animation: none; } .lights::after { opacity: .12; } }
+
+/* ---------- 새해 (2027 정미년): 동트는 하늘, 자리 줄 뒤에서 떠오르는 붉은 해 ---------- */
+@media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) {
+  [data-season="newyear"] .wait {
+    --bg: #3A1F36; --surface: #4A2A40; --muted: #F0DCD3; --line-strong: #7A4A58; --deco: #5A3148; --brand: #E7C36B;
+    background-image: linear-gradient(180deg, #2B1F3D 0%, #4A2038 45%, #7C2830 100%);
+  }
+}
+[data-season="newyear"] .lot { position: relative; }
+.sun-sky { position: absolute; z-index: 0; left: -1.5rem; right: -1.5rem; top: -5.5rem; bottom: 0; overflow: hidden; pointer-events: none; }
+.sun-sky i { position: absolute; left: 50%; bottom: -5.75rem; width: 11.5rem; height: 11.5rem; margin-left: -5.75rem; border-radius: 50%;
+  background: radial-gradient(circle, #FFE2B0 0, #FF9A56 30%, #EE4B2B 58%, #D8321F 66%, rgba(216, 50, 31, 0) 67%);
+  box-shadow: 0 0 3.5rem 1.25rem rgba(255, 120, 60, .32);
+  animation: sun-up 3s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes sun-up { 0% { transform: translateY(5.5rem); opacity: .25; } 100% { transform: translateY(0); opacity: 1; } }
+[data-season="newyear"] .bays, [data-season="newyear"] .road { position: relative; z-index: 1; }
+[data-season="newyear"] .road { border-bottom-color: rgba(255, 233, 184, .55); }
+
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } .lights::before, .lights::after { animation: none; } .lights::after { opacity: .12; } .sun-sky i { animation: none; } }

@@ -60,9 +60,22 @@ var FOOD_SKY = [
   ['potato', 30, 3, 2.5, 18, -2, -16]
 ];
 
-/* (v4.0~) 연말 장식 — 앱 Common.html 의 XMAS_ICONS·XMAS_SKY·SNOW 와 같은 값. 12월 한 달, 이 기기 날짜 기준
-   (앱 안은 서버 설정 SEASON 을 따르고, 안내 페이지는 서버에 묻지 않으므로 날짜만 봄) */
-var FTM_SEASON = new Date().getMonth() === 11 ? 'xmas' : '';
+/* (v4.1~) 계절 테마 — 서버 Data.gs 의 SEASON_CALENDAR_ 와 같은 달력 (테스트로 확인). 안내 페이지는 서버에 묻지 않으므로 이 기기 날짜로 정함.
+   앱 안은 설정 시트 SEASON(끄기·고정)을 따르지만 안내 페이지는 달력만 봄. 아이콘·위치는 앱 Common.html 과 같은 값. */
+var FTM_CALENDAR = [
+  ['2027-01-01', '2027-02-09', 'newyear'],
+  ['12-01', '12-31', 'xmas']
+];
+function ftmSeasonOf(d) {
+  var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  var md = p2(d.getMonth() + 1) + '-' + p2(d.getDate()), ymd = d.getFullYear() + '-' + md;
+  for (var i = 0; i < FTM_CALENDAR.length; i++) {
+    var c = FTM_CALENDAR[i], v = c[0].length === 5 ? md : ymd;
+    if (v >= c[0] && v <= c[1]) return c[2];
+  }
+  return '';
+}
+var FTM_SEASON = ftmSeasonOf(new Date());
 if (FTM_SEASON) document.documentElement.setAttribute('data-season', FTM_SEASON);
 var XMAS_ICONS = {
   tree: "<path d='M12 3l4 5h-2.2l3.7 4.5h-2.3L19 17H5l3.8-4.5H6.5L10.2 8H8z'/><path d='M12 17v4M9.5 21h5'/>",
@@ -105,6 +118,42 @@ var XMAS_SKY = [
 var SNOW = [[4, .3, 13, -2, 1.5], [12, .45, 17, -9, -2], [21, .25, 11, -5, 1], [29, .4, 15, -12, -1.5], [38, .3, 12, -1, 2], [47, .5, 18, -7, -1],
   [56, .25, 10, -4, 1.5], [64, .4, 16, -11, -2], [73, .3, 13, -6, 1], [81, .45, 17, -3, -1.5], [89, .25, 11, -8, 2], [96, .35, 14, -13, -1]];
 
+/* (v4.1~) 새해(2027 정미년) 장식 아이콘 — 직접 그린 선 그림 (안내 페이지 frame.js 와 같은 값) */
+var NY_ICONS = {
+  pouch: "<path d='M7 9.5c-2.6 2-4 4.6-4 7 0 2.6 2.2 4 9 4s9-1.4 9-4c0-2.4-1.4-5-4-7z'/><path d='M8 9.5h8'/><path d='M8.5 9.5c-1.6-2.2-1-4.4.6-5 1 .9 1.9.9 2.9 0 1 .9 1.9.9 2.9 0 1.6.6 2.2 2.8.6 5'/><path d='M12 9.5v2.6M10.6 13.4l1.4-1.3 1.4 1.3'/><circle cx='12' cy='16.6' r='1.5'/>",
+  sheep: "<path d='M8 8.5a2.6 2.6 0 0 1 4.3-1.4 2.6 2.6 0 0 1 4.4.9 2.6 2.6 0 0 1 2.3 3.9 2.6 2.6 0 0 1-1.7 4 2.6 2.6 0 0 1-4.2 1 2.6 2.6 0 0 1-4.2-.3 2.6 2.6 0 0 1-2.4-2.5'/><ellipse cx='6.2' cy='11.5' rx='2.2' ry='2.9'/><path d='M4.5 9.8 2.9 9M5.8 11h.01M10.5 17.2v3.3M15.5 17v3.5'/>",
+  sunrise: "<path d='M3 17h18M7 20h10'/><path d='M7 17a5 5 0 0 1 10 0'/><path d='M12 8.6V6.4M6.3 11.3 4.9 9.9M17.7 11.3l1.4-1.4M3 14h1.6M19.4 14H21'/>",
+  kite: "<path d='M12 3l6 7-6 9-6-9z'/><path d='M12 3v16M6 10h12'/><path d='M12 19c-1.2 1 1.2 1.7 0 2.7'/>",
+  tteokguk: "<path d='M3.5 11h17a8.5 7 0 0 1-17 0z'/><path d='M9 20.5h6'/><path d='M9 4.2c-1 1 1 2 0 3M13 3.8c-1 1 1 2 0 3'/><path d='M7.6 11c.6-1.5 2.2-1.5 2.8 0M13 11c.6-1.5 2.2-1.5 2.8 0'/>",
+  yut: "<rect x='4' y='3.5' width='3.6' height='17' rx='1.8' transform='rotate(-14 5.8 12)'/><rect x='9' y='3.5' width='3.6' height='17' rx='1.8' transform='rotate(-4 10.8 12)'/><rect x='13.6' y='3.5' width='3.6' height='17' rx='1.8' transform='rotate(7 15.4 12)'/><path d='M10.2 8.5h1.2M10.2 12h1.2M10.2 15.5h1.2'/>",
+  cloud: "<path d='M5 16h13a3.2 3.2 0 0 0 0-6.4 4.6 4.6 0 0 0-8.8-1.3A3.9 3.9 0 0 0 5 16z'/><path d='M8.2 12.6a1.5 1.5 0 1 1 1.5 1.5'/><path d='M14.4 12.4a1.3 1.3 0 1 1 1.3 1.3'/>",
+  coin: "<circle cx='12' cy='12' r='8'/><rect x='9.8' y='9.8' width='4.4' height='4.4' rx='.5'/><path d='M12 5.5v1.6M12 16.9v1.6M5.5 12h1.6M16.9 12h1.6'/>",
+  mount: "<path d='M2.5 19 9 8l3.4 5.4L15 10l6.5 9z'/><path d='M7.2 11l1.8.9 1.6-1.2'/>"
+};
+var NY_SKY = [
+  ['sunrise', 5, 9, 3.25, 15, -2, -6, 'r'],
+  ['coffee', 86, 7, 3, 13, -6, 8],
+  ['pouch', 13, 40, 3.25, 16, -4, 10, 'r'],
+  ['cake', 90, 32, 3.25, 17, -9, -6],
+  ['sheep', 4, 67, 3.5, 14, -7, 6, 'y'],
+  ['kite', 84, 61, 3, 15, -11, -10, 'r'],
+  ['tteokguk', 44, 92, 3, 13, -3, -8],
+  ['fish', 22, 84, 3, 16, -8, 10],
+  ['coin', 70, 87, 2.75, 18, -2, -12, 'y'],
+  ['sheep', 58, 19, 3, 14, -5, -8, 'y'],
+  ['pouch', 32, 55, 2.75, 17, -10, -12, 'r'],
+  ['cookie', 76, 47, 2.75, 15, -1, -14],
+  ['yut', 52, 72, 2.75, 16, -12, 12, 'y'],
+  ['cloud', 24, 20, 2.75, 14, -6, 6],
+  ['mount', 62, 5, 2.75, 18, -3, 4],
+  ['coin', 94, 80, 2.5, 15, -9, 6, 'y'],
+  ['takoyaki', 8, 94, 2.5, 17, -4, 8],
+  ['cupcake', 40, 30, 2.5, 19, -7, -6],
+  ['cloud', 66, 38, 2.5, 16, -13, 4],
+  ['donut', 30, 3, 2.5, 18, -2, -16]
+];
+var FTM_SKY = { xmas: XMAS_SKY, newyear: NY_SKY };
+
 /* (v4.0~) 날씨 아이콘 — 앱 Common.html 의 WX_ICONS·wxIcon 과 같은 값 */
 var WX_ICONS = {
   clear: "<circle cx='12' cy='12' r='4.2'/><path d='M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7'/>",
@@ -120,20 +169,28 @@ var WX_ICONS = {
 function wxIcon(kind, day) { return kind === 'clear' && !day ? 'night' : (WX_ICONS[kind] ? kind : 'overcast'); }
 
 /* (v4.0~) 스플래시의 푸드트럭 그림 (세 페이지 공통, 직접 그림). 연말에는 뿔·빨간 코·지붕 위 선물(.tk-x)이 보임 */
-var FTM_TRUCK = "<svg viewBox='0 0 40 26' aria-hidden='true' focusable='false'><rect x='1.5' y='18.6' width='36.8' height='2' rx='1' fill='#18202E'/><rect x='2' y='5' width='24.5' height='14.4' rx='2' fill='#FFC527' stroke='#18202E' stroke-width='1.3'/><path d='M26.5 8.6h6l5.2 5.6v5.2H26.5z' fill='#F4F6F2' stroke='#18202E' stroke-width='1.3' stroke-linejoin='round'/><path d='M28.6 10.6h3.2l3.1 3.4h-6.3z' fill='#9CC3E8' stroke='#18202E' stroke-width='1'/><rect x='5.6' y='9.4' width='14' height='5.8' rx='.8' fill='#2C3341'/><path d='M5.6 15.2h14' stroke='#F4F6F2' stroke-width='1.2' stroke-linecap='round'/><path d='M4.4 6.8h16.4l1.4 3.4H3z' fill='#D8323C' stroke='#18202E' stroke-width='1'  stroke-linejoin='round'/><path d='M7.9 6.8l-.7 3.4h3l.3-3.4zM13.7 6.8l.3 3.4h3l-.7-3.4z' fill='#F4F6F2'/><circle cx='10' cy='11.9' r='1.1' fill='#FFE9B8'/><path d='M8.2 15.2a1.8 1.8 0 0 1 3.6 0z' fill='#FFE9B8'/><path d='M22.4 9.4h2.2v8h-2.2z' fill='none' stroke='#18202E' stroke-width='.9'/><circle cx='37' cy='16.6' r='.9' fill='#FFE08A'/><circle cx='10.5' cy='21.4' r='3.3' fill='#18202E' stroke='#C3C8D0' stroke-width='1'/><circle cx='10.5' cy='21.4' r='1.1' fill='#C3C8D0'/><circle cx='31' cy='21.4' r='3.3' fill='#18202E' stroke='#C3C8D0' stroke-width='1'/><circle cx='31' cy='21.4' r='1.1' fill='#C3C8D0'/><g class='tk-x'><path d='M29.8 8.6V5.2M29.8 7l-1.9-1.5M29.8 5.9l1.6-1.5M33 8.9V6M33 7.3l1.7-1.3M33 6.6l-1.3-1.2' fill='none' stroke='#C9A24B' stroke-width='1.2' stroke-linecap='round'/><circle cx='38.2' cy='14.6' r='1.9' fill='#E5323C' stroke='#18202E' stroke-width='.8'/><circle cx='37.6' cy='14' r='.5' fill='#fff' fill-opacity='.8'/><rect x='9' y='1.6' width='5.2' height='3.4' rx='.5' fill='#2FA36B' stroke='#18202E' stroke-width='.8'/><path d='M11.6 1.6v3.4M9 3.3h5.2' stroke='#FFE08A' stroke-width='.9'/><path d='M11.6 1.6c-.9-1.4-2.4-.9-1.9 0zM11.6 1.6c.9-1.4 2.4-.9 1.9 0z' fill='#FFE08A' stroke='#18202E' stroke-width='.5'/></g></svg>";
+var FTM_TRUCK = "<svg viewBox='0 0 40 26' aria-hidden='true' focusable='false'><rect x='1.5' y='18.6' width='36.8' height='2' rx='1' fill='#18202E'/><rect x='2' y='5' width='24.5' height='14.4' rx='2' fill='#FFC527' stroke='#18202E' stroke-width='1.3'/><path d='M26.5 8.6h6l5.2 5.6v5.2H26.5z' fill='#F4F6F2' stroke='#18202E' stroke-width='1.3' stroke-linejoin='round'/><path d='M28.6 10.6h3.2l3.1 3.4h-6.3z' fill='#9CC3E8' stroke='#18202E' stroke-width='1'/><rect x='5.6' y='9.4' width='14' height='5.8' rx='.8' fill='#2C3341'/><path d='M5.6 15.2h14' stroke='#F4F6F2' stroke-width='1.2' stroke-linecap='round'/><path d='M4.4 6.8h16.4l1.4 3.4H3z' fill='#D8323C' stroke='#18202E' stroke-width='1'  stroke-linejoin='round'/><path d='M7.9 6.8l-.7 3.4h3l.3-3.4zM13.7 6.8l.3 3.4h3l-.7-3.4z' fill='#F4F6F2'/><circle cx='10' cy='11.9' r='1.1' fill='#FFE9B8'/><path d='M8.2 15.2a1.8 1.8 0 0 1 3.6 0z' fill='#FFE9B8'/><path d='M22.4 9.4h2.2v8h-2.2z' fill='none' stroke='#18202E' stroke-width='.9'/><circle cx='37' cy='16.6' r='.9' fill='#FFE08A'/><circle cx='10.5' cy='21.4' r='3.3' fill='#18202E' stroke='#C3C8D0' stroke-width='1'/><circle cx='10.5' cy='21.4' r='1.1' fill='#C3C8D0'/><circle cx='31' cy='21.4' r='3.3' fill='#18202E' stroke='#C3C8D0' stroke-width='1'/><circle cx='31' cy='21.4' r='1.1' fill='#C3C8D0'/><g class='tk-xmas'><path d='M29.8 8.6V5.2M29.8 7l-1.9-1.5M29.8 5.9l1.6-1.5M33 8.9V6M33 7.3l1.7-1.3M33 6.6l-1.3-1.2' fill='none' stroke='#C9A24B' stroke-width='1.2' stroke-linecap='round'/><circle cx='38.2' cy='14.6' r='1.9' fill='#E5323C' stroke='#18202E' stroke-width='.8'/><circle cx='37.6' cy='14' r='.5' fill='#fff' fill-opacity='.8'/><rect x='9' y='1.6' width='5.2' height='3.4' rx='.5' fill='#2FA36B' stroke='#18202E' stroke-width='.8'/><path d='M11.6 1.6v3.4M9 3.3h5.2' stroke='#FFE08A' stroke-width='.9'/><path d='M11.6 1.6c-.9-1.4-2.4-.9-1.9 0zM11.6 1.6c.9-1.4 2.4-.9 1.9 0z' fill='#FFE08A' stroke='#18202E' stroke-width='.5'/></g><g class='tk-newyear'><path d='M8.4 3.4a1.7 1.7 0 0 1 2.7-1.3 1.9 1.9 0 0 1 3.1 0 1.7 1.7 0 0 1 2.5 1.6A1.5 1.5 0 0 1 16 5H9.1a1.5 1.5 0 0 1-.7-1.6z' fill='#FFF8EE' stroke='#18202E' stroke-width='.8'/><ellipse cx='17.6' cy='3.3' rx='1.5' ry='1.8' fill='#4A3636' stroke='#18202E' stroke-width='.6'/><circle cx='17.9' cy='3.1' r='.4' fill='#fff'/><path d='M16.6 1.9l-1-.6M18.4 1.8l.9-.7' stroke='#4A3636' stroke-width='.8' stroke-linecap='round'/><path d='M29.4 8.6c-.5-1.3 0-2.4.9-3h2.6c.9.6 1.4 1.7.9 3z' fill='#D8323C' stroke='#18202E' stroke-width='.8' stroke-linejoin='round'/><path d='M30.2 5.6l-.4-1.3 1 .5.8-.9.8.9 1-.5-.4 1.3z' fill='#D8323C' stroke='#18202E' stroke-width='.7' stroke-linejoin='round'/><path d='M30.1 5.6h3' stroke='#FFE08A' stroke-width='.9' stroke-linecap='round'/></g></svg>";
 
-/** 떠다니는 장식을 parent 맨 앞에 넣음 (연말에는 전구 줄·눈도) */
+/* (v4.2~) 더 많이·더 빠르게 — 앱 Common.html 의 SKY_EXTRA·SKY_SPEED·skyItems 와 같은 값 */
+var SKY_EXTRA = [[16, 60, 2.5, 16, -5, 12], [48, 10, 2.25, 14, -9, -8], [78, 22, 2.5, 17, -3, 16], [36, 76, 2.25, 15, -11, -14],
+  [88, 94, 2.5, 18, -6, 8], [60, 56, 2.25, 13, -2, -18], [10, 24, 2.5, 16, -12, 6], [72, 70, 2.25, 19, -7, 10]];
+var SKY_SPEED = .5;   // 움직이는 시간에 곱하는 값 (작을수록 빠름)
+function skyItems(list) {
+  return list.concat(SKY_EXTRA.map(function (e, i) { var src = list[(i * 3 + 1) % list.length]; return [src[0]].concat(e, [src[7]]); }));
+}
+
+/** 떠다니는 장식을 parent 맨 앞에 넣음 (계절에 따라 전구 줄·눈) */
 function ftmFoodSky(parent) {
-  var xmas = FTM_SEASON === 'xmas';
+  var sky = FTM_SKY[FTM_SEASON];
   var el = document.createElement('div');
   el.className = 'food-sky';
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = (xmas ? XMAS_SKY : FOOD_SKY).map(function (f) {
+  el.innerHTML = skyItems(sky || FOOD_SKY).map(function (f) {
     return '<i' + (f[7] ? ' class="c-' + f[7] + '"' : '') + ' style="left:' + f[1] + '%;top:' + f[2] + '%;width:' + f[3] + 'rem;height:' + f[3] + 'rem;--r:' + f[6] + 'deg;' +
-      'animation-duration:' + f[4] + 's;animation-delay:' + f[5] + 's"><svg viewBox="0 0 24 24" focusable="false">' + (FOOD_ICONS[f[0]] || XMAS_ICONS[f[0]]) + '</svg></i>';
+      'animation-duration:' + (f[4] * SKY_SPEED) + 's;animation-delay:' + (f[5] * SKY_SPEED) + 's"><svg viewBox="0 0 24 24" focusable="false">' + (FOOD_ICONS[f[0]] || XMAS_ICONS[f[0]] || NY_ICONS[f[0]]) + '</svg></i>';
   }).join('');
   parent.insertBefore(el, parent.firstChild);
-  if (!xmas) return;
+  if (FTM_SEASON !== 'xmas') return;
   var li = document.createElement('div');
   li.className = 'lights';
   li.setAttribute('aria-hidden', 'true');
@@ -147,6 +204,27 @@ function ftmFoodSky(parent) {
   parent.insertBefore(sn, parent.firstChild);
 }
 
+/* (v4.2~) 문장 단위 줄바꿈 — 앱 Common.html 의 breakSentences 와 같은 방식(글자만 고침). 안내 글이 마침표 뒤에서 줄을 바꿈 */
+(function () {
+  var run = function () {
+    Array.prototype.forEach.call(document.querySelectorAll('p, li'), function (el) {
+      if (el.closest('a, button, .wx-splash, [data-nobreak]')) return;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, nodes = [], hit = false;
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        if (t.parentElement && t.parentElement.closest('a, button')) return;
+        var v = t.nodeValue;
+        if (!/[.!?][ \t\r\n]+(\S|$)/.test(v)) return;
+        var nv = v.replace(/[ \t\r\n]+/g, ' ').replace(/([.!?])[ \t]+(?=\S)/g, '$1\n');
+        if (t.nextSibling && t.nextSibling.nodeType === 1) nv = nv.replace(/([.!?])[ \t]+$/, '$1\n');   // 문장 뒤에 굵은 글씨 같은 요소가 이어질 때
+        if (nv !== v) { t.nodeValue = nv; hit = true; }
+      });
+      if (hit) el.style.whiteSpace = 'pre-line';
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
 /* ---------- 끼워 넣는 틀 ---------- */
 (function () {
   var mode = document.body && document.body.getAttribute('data-mode');
@@ -155,6 +233,11 @@ function ftmFoodSky(parent) {
   ftmFoodSky(wait);
   var tk = wait.querySelector('.truck');
   if (tk) tk.innerHTML = FTM_TRUCK;
+  // (v4.1~) 새해: 자리 줄 뒤에서 붉은 해가 떠오름 (트럭은 그 앞을 지나감)
+  if (FTM_SEASON === 'newyear') {
+    var lot = wait.querySelector('.lot');
+    if (lot) { var sun = document.createElement('div'); sun.className = 'sun-sky'; sun.setAttribute('aria-hidden', 'true'); sun.innerHTML = '<i></i>'; lot.insertBefore(sun, lot.firstChild); }
+  }
 
   // (v4.0~) 지난번에 앱이 알려 준 날씨(1시간 안)를 스플래시 위쪽에 — 주민 화면만. 이 기기에만 저장, 날씨 값뿐(개인 정보 없음)
   var WX_KEY = 'ftm_wx';
